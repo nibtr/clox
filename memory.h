@@ -12,6 +12,7 @@
 #define FREE_ARRAY(type, pointer, old_len)                                     \
   reallocate(pointer, sizeof(type) * (old_len), 0)
 
+// reallocate reallocates the memory pointed by pointer with the new_size
 void *reallocate(void *pointer, usize old_size, usize new_size);
 
 #endif
