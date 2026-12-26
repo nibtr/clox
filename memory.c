@@ -3,7 +3,10 @@
 #include <stdlib.h>
 
 void *reallocate(void *pointer, usize old_size, usize new_size) {
-  if (old_size == 0) {
+  // temporary mark unused
+  (void)old_size;
+
+  if (new_size == 0) {
     free(pointer);
     return NULL;
   }
