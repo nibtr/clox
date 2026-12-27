@@ -1,5 +1,6 @@
 #include "chunk.h"
 #include "memory.h"
+#include "value.h"
 
 #include <stdlib.h>
 
@@ -7,6 +8,7 @@ void init_chunk(chunk *chunk) {
   chunk->capacity = 0;
   chunk->count = 0;
   chunk->code = NULL;
+  init_value_array(&chunk->constants);
 }
 
 void write_chunk(chunk *chunk, u8 byte) {
@@ -23,5 +25,11 @@ void write_chunk(chunk *chunk, u8 byte) {
 
 void free_chunk(chunk *chunk) {
   FREE_ARRAY(u8, chunk->code, chunk->capacity);
+  free_value_array(&chunk->constants);
   init_chunk(chunk);
+}
+
+int add_constant(chunk *chunk, value val) {
+  write_value_array(&chunk->constants, val);
+  return chunk->constants.count - 1;
 }
