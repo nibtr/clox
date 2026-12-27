@@ -5,7 +5,7 @@
 void disassemble_chunk(chunk *chunk, const char *name) {
   printf("== %s ==\n", name);
 
-  for (u32 offset = 0; offset < chunk->len;) {
+  for (u32 offset = 0; offset < chunk->count;) {
     offset = disassemble_instruction(chunk, offset);
   }
 }

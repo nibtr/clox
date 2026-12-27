@@ -8,7 +8,7 @@ typedef enum {
 } op_code;
 
 typedef struct {
-  u32 len;
+  u32 count;
   u32 capacity;
   u8 *code;
 } chunk;
