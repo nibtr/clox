@@ -25,3 +25,5 @@ void free_value_array(value_array *array) {
   FREE_ARRAY(value, array->values, array->capacity);
   init_value_array(array);
 }
+
+void print_value(value val) { printf("%g", val); }

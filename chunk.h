@@ -16,14 +16,14 @@ typedef struct {
   value_array constants;
 } chunk;
 
-// init_chunk inits the default value for chunk
+// Initialize the default value for chunk
 void init_chunk(chunk *chunk);
-// write_chunk append the byte to the chunk
+// Append the byte to the chunk
 void write_chunk(chunk *chunk, u8 byte);
-// free_chunk frees the chunk memory and reinitializes the chunk
+// Free the chunk memory and reinitializes the chunk
 void free_chunk(chunk *chunk);
-// add_constant add a new constant to the chunk
-// returns the index where the constant was appended
+// Add a new constant to the chunk and returns the index where the constant was
+// appended
 int add_constant(chunk *chunk, value val);
 
 #endif

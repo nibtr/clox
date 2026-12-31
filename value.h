@@ -14,5 +14,6 @@ typedef struct {
 void init_value_array(value_array *array);
 void write_value_array(value_array *array, value value);
 void free_value_array(value_array *array);
+void print_value(value val);
 
 #endif
